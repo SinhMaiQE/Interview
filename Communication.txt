@@ -1,0 +1,13 @@
+1. Làm sao biết đã test đủ?
+2. Không có requirement thì test thế nào?
+3. Bug nào không nên fix?
+4. Điều gì làm bạn tin release này an toàn? 
+5. Nếu chỉ có 1 giờ để test feature này, bạn sẽ làm gì?
+6. Dev không chịu nhận bug và bảo: "Đây là tính năng, không phải lỗi" (It's a feature, not a bug). Bạn sẽ xử lý thế nào?
+7. Ngay trước giờ release 30 phút, bạn phát hiện một bug nghiêm trọng (Critical). Bạn sẽ làm gì?
+8. Nếu Developer bàn giao tính năng chậm 3 ngày so với kế hoạch, nhưng ngày Release không đổi. Bạn sẽ tối ưu việc test thế nào?
+9. Làm sao bạn quyết định được test case nào cần đưa vào bộ Regression Test (Kiểm thử hồi quy) và test case nào nên loại bỏ?
+10. Dự án có ngân sách hạn hẹp, bạn sẽ chọn ưu tiên Automation Testing hay Manual Testing cho một tính năng mới?
+11. Một tính năng có giao diện (UI) rất đẹp, chạy đúng Happy Path nhưng trải nghiệm người dùng (UX) rất tệ và khó dùng. Bạn có log bug không? Vì sao?
+12. Làm thế nào để bạn đảm bảo chất lượng của sản phẩm khi các thành viên trong đội Dev liên tục thay đổi nhân sự?
+13. Theo bạn, số lượng bug tìm được có phải là thước đo chính xác nhất cho năng lực của một Tester không? Vì sao?
