@@ -90,3 +90,175 @@
  - Automation mạnh ở việc lặp lại nhanh và chính xác (regression).
  - Manual mạnh ở exploratory testing, đánh giá UI/UX, tính năng mới còn thay đổi.
  - Hai cách bổ trợ cho nhau, mục tiêu cuối cùng là đảm bảo chất lượng với chi phí hợp lý.
+
+16. Có những loại automation framework nào?
+ - Linear (Record & Playback): ghi lại thao tác rồi chạy lại, làm nhanh nhưng khó bảo trì.
+ - Modular: chia ứng dụng thành các module/hàm dùng chung.
+ - Data-driven: tách test data ra file (Excel, CSV, JSON), một script chạy với nhiều bộ dữ liệu.
+ - Keyword-driven: mỗi hành động là một keyword (click, input, verify), người không biết code cũng viết được test.
+ - Hybrid: kết hợp nhiều loại trên, phổ biến nhất trong thực tế.
+ - BDD: viết test bằng ngôn ngữ tự nhiên (Gherkin) với Cucumber/SpecFlow.
+
+17. BDD là gì? Ưu nhược điểm?
+ - BDD (Behavior Driven Development): mô tả hành vi hệ thống bằng ngôn ngữ tự nhiên theo cú pháp Given - When - Then (Gherkin). Ví dụ:
+   Given người dùng đang ở trang đăng nhập
+   When nhập email và mật khẩu hợp lệ
+   Then chuyển đến trang chủ
+ - Ưu điểm: PO/BA/Dev/QA dùng chung một ngôn ngữ, feature file đóng vai trò tài liệu sống, người không biết code cũng đọc hiểu được.
+ - Nhược điểm: tốn công duy trì step definition, thêm một lớp trung gian, mất ý nghĩa nếu chỉ có QA viết và đọc feature file.
+
+18. Phân biệt Hard Assertion và Soft Assertion?
+ - Hard Assertion: fail là dừng test ngay, các bước sau không chạy.
+ - Soft Assertion: ghi nhận lỗi và chạy tiếp, cuối test mới tổng hợp và báo fail (TestNG SoftAssert phải gọi assertAll(), Playwright dùng expect.soft).
+ - Dùng Hard khi các bước sau phụ thuộc vào bước trước (đăng nhập fail thì không test tiếp được).
+ - Dùng Soft khi kiểm tra nhiều thông tin độc lập trên cùng một màn hình (các field trong trang profile).
+
+19. Phân biệt findElement và findElements trong Selenium?
+ - findElement: trả về element đầu tiên tìm thấy, nếu không có thì ném NoSuchElementException.
+ - findElements: trả về danh sách element, nếu không có thì trả về danh sách rỗng, không ném exception.
+ - findElements thường dùng để kiểm tra element không tồn tại hoặc đếm số lượng element.
+ - Lưu ý: nếu có cài implicit wait, findElements sẽ chờ hết thời gian đó rồi mới trả về danh sách rỗng.
+
+20. Các exception thường gặp trong Selenium và cách xử lý?
+ - NoSuchElementException: locator sai, element chưa xuất hiện hoặc nằm trong iframe → kiểm tra locator, dùng explicit wait, switch vào iframe.
+ - StaleElementReferenceException: element đã bị render lại sau khi tìm → tìm lại element ngay trước khi thao tác.
+ - ElementNotInteractableException: element có trong DOM nhưng bị ẩn/không thao tác được → chờ element visible/clickable.
+ - ElementClickInterceptedException: element bị popup, loading che mất → chờ lớp che biến mất, scroll tới element.
+ - TimeoutException: điều kiện chờ không xảy ra trong thời gian cho phép → kiểm tra lại điều kiện, môi trường chậm hay bug thật.
+
+21. Xử lý iframe, alert và nhiều tab/cửa sổ như thế nào?
+ -> Selenium:
+ - Iframe: driver.switchTo().frame(...), xong thì switchTo().defaultContent() để quay về trang chính.
+ - Alert: driver.switchTo().alert() rồi accept() / dismiss() / getText().
+ - Tab/cửa sổ: lấy getWindowHandles() rồi switchTo().window(handle).
+ -> Playwright:
+ - Iframe: page.frameLocator('...') rồi thao tác như bình thường.
+ - Alert/Dialog: page.on('dialog', dialog => dialog.accept()) (nếu không xử lý, Playwright mặc định tự dismiss dialog).
+ - Tab mới: gọi context.waitForEvent('page') trước khi click vào link mở tab mới.
+
+22. Xử lý dynamic element (id/class thay đổi mỗi lần load) như thế nào?
+ - Không dùng các thuộc tính sinh tự động, tìm thuộc tính ổn định hơn: text, label, role, placeholder, data-testid.
+ - Dùng locator tương đối dựa vào element ổn định xung quanh (ví dụ tìm dòng trong table chứa tên user rồi mới tìm nút Edit trong dòng đó).
+ - Dùng contains() / starts-with() trong XPath với phần không đổi của thuộc tính.
+ - Kết hợp wait theo điều kiện (element visible, text xuất hiện) thay vì chờ cứng.
+ - Đề xuất Dev thêm data-testid cho các element quan trọng.
+
+23. Các annotation trong TestNG và thứ tự chạy?
+ - @BeforeSuite → @BeforeTest → @BeforeClass → @BeforeMethod → @Test → @AfterMethod → @AfterClass → @AfterTest → @AfterSuite.
+ - @DataProvider: cung cấp nhiều bộ dữ liệu cho một test (data-driven).
+ - Thuộc tính hay dùng của @Test: priority, groups, dependsOnMethods, enabled, invocationCount.
+ - Cấu hình chạy song song, nhóm test trong file testng.xml.
+
+24. Fixture trong Playwright là gì? Khác gì beforeEach/afterEach?
+ - Fixture là cơ chế chuẩn bị môi trường cho test: có sẵn page, context, request, hoặc tự định nghĩa (loggedInPage, testUser...).
+ - Test chỉ cần khai báo fixture cần dùng, Playwright tự setup trước và teardown sau khi test chạy xong.
+ - So với beforeEach/afterEach: dùng lại được ở nhiều file, chỉ chạy khi test thực sự cần, gom setup và teardown vào một chỗ, có thể đặt scope theo test hoặc theo worker.
+
+25. Làm sao tránh phải đăng nhập lại qua UI ở mỗi test?
+ - Đăng nhập một lần qua API hoặc UI ở bước setup, lưu lại trạng thái đăng nhập (cookie, token).
+ - Playwright: dùng storageState để lưu và dùng lại trạng thái đăng nhập cho các test.
+ - Selenium: đăng nhập qua API rồi set cookie/token vào trình duyệt.
+ - Chỉ giữ một vài test đăng nhập qua UI để kiểm tra chính chức năng login.
+ - Giúp test chạy nhanh hơn và giảm flaky.
+
+26. Gặp CAPTCHA hoặc OTP trong automation thì xử lý thế nào?
+ - Không cố automate giải CAPTCHA vì CAPTCHA sinh ra để chặn bot.
+ - Đề xuất Dev tắt CAPTCHA ở môi trường test hoặc dùng test key (ví dụ reCAPTCHA có key test luôn pass).
+ - OTP: cấu hình OTP cố định cho tài khoản test ở môi trường test, hoặc lấy OTP qua API/DB/hộp thư test (Mailhog, Mailosaur).
+ - Không bypass trên production; luồng CAPTCHA/OTP thật kiểm tra bằng manual.
+
+27. Chạy test song song (parallel) cần lưu ý những gì?
+ - Các test phải độc lập, không phụ thuộc thứ tự chạy.
+ - Mỗi test dùng dữ liệu và tài khoản riêng, tránh 2 test cùng sửa một bản ghi.
+ - Selenium: không dùng chung driver dạng static, nên dùng ThreadLocal<WebDriver>.
+ - Playwright: mỗi worker là một process riêng, mỗi test có browser context riêng nên đã cô lập sẵn.
+ - Chọn số luồng phù hợp với tài nguyên máy và sức chịu tải của môi trường test.
+
+28. Làm sao để một bộ test chạy được trên nhiều môi trường (dev, staging, production)?
+ - Tách cấu hình theo môi trường (baseURL, tài khoản, API endpoint) ra file config hoặc biến môi trường.
+ - Chọn môi trường khi chạy, ví dụ: ENV=staging npx playwright test hoặc mvn test -Denv=staging.
+ - Thông tin nhạy cảm (password, token) lưu trong secret của CI, không commit vào code.
+ - Trên production chỉ chạy smoke test không làm thay đổi dữ liệu thật.
+
+29. Chạy cross-browser như thế nào? Headless mode là gì?
+ - Cross-browser: dùng Selenium Grid, các dịch vụ cloud (BrowserStack, LambdaTest, Sauce Labs), hoặc khai báo nhiều projects (chromium, firefox, webkit) trong Playwright.
+ - Headless: chạy trình duyệt không hiển thị giao diện.
+ - Ưu điểm: nhanh hơn, tốn ít tài nguyên, phù hợp chạy trên CI.
+ - Nhược điểm: khó debug hơn, đôi khi hành vi khác chế độ có giao diện → cần screenshot, video, trace để phân tích; khi debug thì chạy chế độ headed.
+
+30. Khi nào nên mock API trong automation?
+ - Backend chưa làm xong nhưng Frontend đã sẵn sàng.
+ - Cần tái hiện các trường hợp khó tạo bằng dữ liệu thật: lỗi 500, timeout, danh sách rỗng, dữ liệu rất lớn.
+ - Phụ thuộc bên thứ ba (payment, SMS) không ổn định hoặc tốn phí.
+ - Công cụ: Playwright page.route, WireMock, MockServer, Postman Mock Server.
+ - Lưu ý: mock phải đúng với API thật, vẫn cần test end-to-end với backend thật để bắt lỗi tích hợp.
+
+31. Khi viết automation cho API, bạn kiểm tra những gì?
+ - Status code, response body (giá trị từng field), header (Content-Type...).
+ - JSON schema: đúng cấu trúc, đúng kiểu dữ liệu, đủ field bắt buộc.
+ - Thời gian phản hồi.
+ - Negative case: thiếu field, sai kiểu dữ liệu, giá trị biên, token sai/hết hạn.
+ - Phân quyền: user A không truy cập được dữ liệu của user B.
+ - Chuỗi API liên tiếp (tạo → lấy → sửa → xóa), kiểm tra dữ liệu trong DB nếu cần, dọn dẹp data sau khi test.
+ - Công cụ: REST Assured, Playwright APIRequestContext, Postman + Newman, Pytest + Requests.
+
+32. Một test report automation tốt cần có những gì?
+ - Tổng quan: số test Pass/Fail/Skip, thời gian chạy, môi trường, phiên bản build.
+ - Chi tiết từng test: các bước, log, thông tin lỗi.
+ - Screenshot, video, trace khi test fail để phân tích nhanh.
+ - Lịch sử các lần chạy để theo dõi xu hướng, phát hiện test flaky.
+ - Công cụ: Allure Report, Extent Report, Playwright HTML Report; gửi kết quả qua Slack/Teams/Email.
+
+33. False Positive và False Negative trong automation là gì?
+ - False Positive (false fail): test báo fail nhưng thực tế hệ thống không có bug, thường do locator, wait, data, môi trường.
+ - False Negative (false pass): test báo pass nhưng thực tế có bug, nguy hiểm hơn vì tạo cảm giác an toàn giả.
+ - Nguyên nhân false pass: assertion yếu hoặc sai, try/catch nuốt mất lỗi, mock quá nhiều, test không thực sự chạy tới bước cần kiểm tra.
+ - Cách phòng tránh: review kỹ assertion, thử cho test fail có chủ đích để chắc chắn test bắt được lỗi.
+
+34. Bộ regression automation chạy quá lâu, bạn tối ưu thế nào?
+ - Chạy song song, chia nhỏ (sharding) trên nhiều máy.
+ - Chuẩn bị data và đăng nhập qua API thay vì qua UI.
+ - Loại bỏ test trùng lặp, chuyển bớt các case kiểm tra logic xuống tầng API/Unit.
+ - Gắn tag (@smoke, @regression, theo module) để chạy đúng phạm vi bị ảnh hưởng.
+ - Bỏ hard sleep, tối ưu wait, chạy headless trên CI.
+
+35. Bạn áp dụng OOP trong automation framework như thế nào?
+ - Encapsulation (đóng gói): locator để private trong Page class, chỉ public các hàm thao tác.
+ - Inheritance (kế thừa): BasePage/BaseTest chứa các hàm dùng chung (wait, click, setup, teardown), các class khác kế thừa.
+ - Polymorphism (đa hình): WebDriver driver = new ChromeDriver() hoặc new FirefoxDriver(); overloading hàm (click có hoặc không có timeout).
+ - Abstraction (trừu tượng): dùng interface/abstract class như WebDriver, ẩn đi chi tiết cài đặt.
+
+36. Những design pattern nào thường dùng trong automation framework?
+ - Page Object Model: tách locator và thao tác của từng trang.
+ - Singleton: chỉ tạo một instance cho config reader, driver manager (khi chạy song song nên kết hợp ThreadLocal).
+ - Factory: DriverFactory tạo driver theo loại browser truyền vào.
+ - Builder: tạo object test data linh hoạt, dễ đọc.
+ - Fluent Interface: các hàm của page trả về page để gọi nối tiếp (loginPage.enterEmail().enterPassword().submit()).
+
+37. Nếu được giao xây dựng automation từ đầu cho một dự án, bạn sẽ làm gì?
+ - Hiểu sản phẩm và mục tiêu: automation để giải quyết vấn đề gì (giảm thời gian regression, phát hiện lỗi sớm...).
+ - Chọn phạm vi ưu tiên: bắt đầu với smoke test cho các luồng quan trọng nhất.
+ - Chọn công cụ dựa trên tech stack, kỹ năng của team, ngân sách; làm POC để đánh giá.
+ - Thiết kế framework: cấu trúc thư mục, POM, config, test data, reporting.
+ - Tích hợp CI/CD sớm để test được chạy thường xuyên.
+ - Đặt coding convention, review code, mở rộng dần và đo lường hiệu quả.
+
+38. Appium hoạt động như thế nào? Khó khăn khi automation mobile?
+ - Kiến trúc: test script (client) → Appium Server → driver theo nền tảng (UiAutomator2 cho Android, XCUITest cho iOS) → thiết bị/emulator.
+ - Khai báo capabilities: platformName, automationName, deviceName, app hoặc appPackage/appActivity (Android), bundleId (iOS).
+ - Locator nên ưu tiên: accessibility id, id (resource-id); hạn chế XPath vì chậm.
+ - Khó khăn: nhiều loại thiết bị/OS, chạy chậm, gesture phức tạp, popup xin quyền của hệ thống, hybrid app phải chuyển context giữa NATIVE_APP và WEBVIEW.
+ - Công cụ hỗ trợ: Appium Inspector để xem UI hierarchy và lấy locator.
+
+39. Performance testing bạn dùng tool gì? Cần quan tâm những chỉ số nào?
+ - Công cụ: JMeter, k6, Gatling, Locust.
+ - Chỉ số: response time (trung bình, p90/p95/p99), throughput (số request/giây), error rate, số người dùng đồng thời, tài nguyên server (CPU, RAM, DB connection).
+ - Nên xem percentile (p95) thay vì chỉ xem trung bình, vì trung bình có thể che giấu các request rất chậm.
+ - Cách làm: xác định mục tiêu/SLA, kịch bản sát thực tế, tăng tải dần (ramp-up), môi trường gần giống production, phối hợp Dev tìm bottleneck.
+
+40. Bạn làm việc với Git trong team automation như thế nào?
+ - Tạo branch riêng cho mỗi task, không commit thẳng lên main.
+ - Tạo Pull Request để team review trước khi merge.
+ - Pull code mới thường xuyên, tự xử lý conflict.
+ - Không commit file nhạy cảm (password, token), report, node_modules → dùng .gitignore.
+ - Commit message rõ ràng, mỗi commit là một thay đổi có ý nghĩa.

@@ -73,3 +73,96 @@
  - Dự án có rất nhiều lỗi do code kém nên QA tìm được nhiều bug không phải xịn
  - Requirement rõ ràng, Developer review code kỹ thì QA tìm ít bug không phải cùi
  - Nên tìm được nhiều hay ít bug không nói lên QA xịn hay không mà độ nghiêm trọng của bug mới quyết định
+
+15. Requirement thay đổi liên tục ngay trong sprint, bạn xử lý thế nào?
+ - Yêu cầu thay đổi phải được ghi nhận bằng văn bản (Jira/Confluence) và cập nhật lại Acceptance Criteria, tránh chỉ trao đổi miệng.
+ - Đánh giá ảnh hưởng của thay đổi lên test case, effort và timeline, báo lại cho PO/PM.
+ - Cập nhật test case, sắp xếp lại ưu tiên test.
+ - Nếu thay đổi lớn, đề xuất đưa sang sprint sau thay vì cố ép vào sprint hiện tại.
+ - Đưa vấn đề ra buổi Retrospective để cải thiện khâu chốt requirement.
+
+16. PM/PO yêu cầu bạn xác nhận "Pass" để kịp release trong khi bạn chưa test xong hoặc vẫn còn bug. Bạn làm gì?
+ - QA không xác nhận Pass cho những gì chưa test hoặc đang lỗi, kết quả test phải trung thực.
+ - Báo cáo rõ: phần nào đã test, phần nào chưa, bug nào còn mở và ảnh hưởng đến người dùng ra sao.
+ - Đề xuất phương án: release phần đã ổn định, tắt tính năng lỗi bằng feature flag, release kèm known issues và kế hoạch hotfix.
+ - Quyết định release thuộc về PO/stakeholder, QA đảm bảo họ quyết định với đầy đủ thông tin và ghi nhận lại bằng văn bản.
+
+17. Dev muốn hạ mức độ nghiêm trọng (severity) của bug bạn log. Bạn xử lý thế nào?
+ - Lắng nghe lý do của Dev, có thể mình đang thiếu thông tin kỹ thuật.
+ - Giải thích bằng ảnh hưởng thực tế: bao nhiêu người dùng bị ảnh hưởng, có cách khác để thực hiện không (workaround), có gây mất dữ liệu/tiền không.
+ - Dựa vào tiêu chí phân loại severity đã thống nhất trong dự án thay vì cảm tính.
+ - Nếu vẫn chưa thống nhất thì để PO/Lead quyết định, sau khi đã quyết định thì tôn trọng.
+
+18. Dev bàn giao build liên tục lỗi ở những chức năng cơ bản, QA mất nhiều thời gian test lại. Bạn làm gì?
+ - Thống nhất Entry Criteria: build phải pass smoke test thì QA mới nhận test.
+ - Trao đổi với Dev/Lead bằng số liệu cụ thể: số lần build bị trả lại, thời gian bị lãng phí.
+ - Chia sẻ test case/checklist sớm để Dev tự kiểm tra trước khi bàn giao.
+ - Đề xuất Dev viết unit test, code review, chạy smoke test tự động trên CI trước khi deploy.
+ - Tập trung vào giải quyết vấn đề, không đổ lỗi cá nhân.
+
+19. Làm thế nào để Dev và QA phối hợp tốt với nhau thay vì đối đầu?
+ - Cùng chung mục tiêu là sản phẩm chất lượng, QA không phải người đi "bắt lỗi" Dev.
+ - Bug report khách quan, tập trung vào vấn đề, không nhắm vào cá nhân.
+ - Tham gia sớm từ lúc refinement, chia sẻ test case để Dev biết trước những gì sẽ được test.
+ - Hỗ trợ Dev tái hiện và debug bug, chủ động trao đổi trực tiếp khi cần.
+ - Ghi nhận khi Dev làm tốt, không chỉ lên tiếng khi có lỗi.
+
+20. Bạn có nhiều việc cùng lúc (test feature mới, retest bug, hỗ trợ UAT, viết automation), bạn ưu tiên thế nào?
+ - Ưu tiên việc đang chặn release hoặc chặn người khác: bug Critical/Blocker, retest các bug cần cho release.
+ - Tiếp theo là việc có deadline gần và ảnh hưởng lớn đến business.
+ - Khi các ưu tiên xung đột, hỏi Lead/PO để thống nhất thay vì tự quyết.
+ - Minh bạch tiến độ, báo sớm nếu có nguy cơ không kịp.
+
+21. PM cho rằng estimate test của bạn quá cao và yêu cầu giảm. Bạn xử lý thế nào?
+ - Giải thích estimate được chia nhỏ ra sao: viết test case, chuẩn bị data, thực thi, retest, regression.
+ - Nêu rõ các giả định và rủi ro đã được tính vào estimate.
+ - Nếu buộc phải giảm thời gian thì đề xuất giảm phạm vi theo rủi ro (ưu tiên luồng chính) và nói rõ phần nào sẽ không được test.
+ - Tránh cắt giảm thời gian mà vẫn giữ nguyên phạm vi, vì khi đó rủi ro bị ẩn đi mà không ai nhận ra.
+
+22. Bạn báo cáo kết quả test cho người không có kiến thức kỹ thuật (PM, khách hàng) như thế nào?
+ - Ngắn gọn, tập trung vào rủi ro và ảnh hưởng tới business thay vì chi tiết kỹ thuật.
+ - Dùng số liệu và biểu đồ đơn giản: tiến độ (%), số bug theo mức độ, chức năng nào đã sẵn sàng, chức năng nào chưa.
+ - Trả lời được 3 câu: đã test gì, chưa test gì, rủi ro còn lại là gì.
+ - Kết thúc bằng đề xuất cụ thể (release được hay chưa, cần thêm gì).
+
+23. Làm việc với khách hàng nước ngoài hoặc team khác múi giờ, bạn đảm bảo giao tiếp hiệu quả thế nào?
+ - Viết câu hỏi rõ ràng, kèm screenshot/ví dụ cụ thể để tránh hiểu sai.
+ - Gom câu hỏi vào Q&A sheet hoặc ticket để trao đổi một lần, tận dụng khoảng giờ làm việc trùng nhau.
+ - Sau mỗi buổi họp gửi biên bản (meeting minutes) tóm tắt các điểm đã thống nhất.
+ - Nhắc lại cách hiểu của mình để xác nhận (confirm) trước khi làm.
+ - Chủ động báo trước các vấn đề có thể ảnh hưởng tiến độ, không đợi đến lúc bị hỏi.
+
+24. Nếu bạn là QA duy nhất trong dự án, bạn sẽ làm gì?
+ - Tìm hiểu sản phẩm, quy trình hiện tại và những khu vực hay phát sinh lỗi.
+ - Ưu tiên test theo rủi ro, không cố gắng test mọi thứ.
+ - Xây dựng quy trình cơ bản: workflow quản lý bug, Definition of Done, checklist smoke/regression.
+ - Lan tỏa trách nhiệm chất lượng: Dev tự test và viết unit test, PO tham gia nghiệm thu.
+ - Dần dần automation các luồng quan trọng để giảm tải regression.
+
+25. Đang test feature A thì bạn phát hiện bug ở module B (ngoài phạm vi). Bạn làm gì?
+ - Vẫn log bug, ghi rõ bug không thuộc phạm vi story hiện tại và gắn đúng module.
+ - Báo PO/Lead để đánh giá và sắp xếp ưu tiên, không để bug bị bỏ quên.
+ - Không để việc này làm chậm phạm vi test chính, trừ khi bug nghiêm trọng (Critical).
+
+26. Theo bạn, ai chịu trách nhiệm về chất lượng sản phẩm?
+ - Chất lượng là trách nhiệm của cả team, không chỉ riêng QA.
+ - PO/BA: requirement rõ ràng. Dev: code chất lượng, unit test, code review. QA: đánh giá chất lượng, phát hiện rủi ro sớm và cung cấp thông tin để team ra quyết định.
+ - QA không thể "test cho ra chất lượng", chất lượng phải được xây dựng ngay từ đầu.
+
+27. Kể về một sai lầm của bạn trong công việc và bạn học được gì?
+ - Chọn một tình huống thật, kể theo STAR (Tình huống - Nhiệm vụ - Hành động - Kết quả).
+ - Thẳng thắn nhận phần trách nhiệm của mình, không đổ lỗi cho người khác.
+ - Nhấn mạnh cách bạn khắc phục và đã thay đổi gì để không lặp lại (bổ sung checklist, test case, quy trình).
+ - Tránh câu trả lời né tránh kiểu "tôi chưa từng mắc lỗi" hoặc "lỗi của tôi là quá cầu toàn".
+
+28. Được giao một việc bạn chưa từng làm (ví dụ: viết automation, test performance), bạn xử lý thế nào?
+ - Thành thật về mức độ kinh nghiệm hiện tại, không hứa quá khả năng.
+ - Chủ động tìm hiểu: tài liệu, khóa học, hỏi người có kinh nghiệm, làm POC nhỏ trước.
+ - Chia nhỏ công việc, ước lượng có tính thêm thời gian học.
+ - Cập nhật tiến độ thường xuyên và hỏi sớm khi bị vướng.
+
+29. Sau khi release, công việc của QA là gì?
+ - Chạy smoke test trên production (chỉ những thao tác không ảnh hưởng dữ liệu thật) để chắc chắn các chức năng chính hoạt động.
+ - Theo dõi log, monitoring và phản hồi của người dùng trong những ngày đầu.
+ - Hỗ trợ tái hiện và xác nhận các bug phát sinh sau release.
+ - Cập nhật bộ regression, test report và rút kinh nghiệm trong buổi Retrospective.

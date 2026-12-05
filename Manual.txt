@@ -91,3 +91,192 @@
  - Tái hiện bug, cung cấp thông tin đầy đủ cho Dev.
  - Sau khi xử lý xong thì phân tích root cause: vì sao test không bắt được (thiếu case, thiếu data, khác môi trường...).
  - Bổ sung test case vào bộ regression để tránh lặp lại.
+
+16. STLC (Software Testing Life Cycle) gồm những giai đoạn nào?
+ - Requirement Analysis: phân tích yêu cầu, xác định những gì cần test, làm rõ các điểm chưa rõ với PO/BA.
+ - Test Planning: xác định phạm vi, chiến lược, nguồn lực, lịch trình, rủi ro.
+ - Test Case Development: viết test case, chuẩn bị test data, review test case.
+ - Test Environment Setup: chuẩn bị môi trường, tài khoản, dữ liệu, công cụ.
+ - Test Execution: chạy test case, log bug, retest, regression.
+ - Test Cycle Closure: tổng hợp kết quả, viết test report, rút kinh nghiệm cho lần sau.
+
+17. Vòng đời của một bug (Bug Life Cycle)?
+ - New → Assigned → Open/In Progress → Fixed → Retest → Closed.
+ - Nếu retest vẫn lỗi → Reopened và chuyển lại cho Dev.
+ - Các trạng thái khác: Rejected (không phải bug), Duplicate (trùng bug đã có), Deferred (để sang release sau), Cannot Reproduce.
+ - Mỗi công ty có thể tùy chỉnh workflow trên Jira, quan trọng là cả team hiểu và làm theo cùng một quy trình.
+
+18. Phân biệt Retesting và Regression Testing?
+ - Retesting: test lại chính bug đã được fix để xác nhận bug đã được sửa đúng.
+ - Regression Testing: test lại các chức năng liên quan để đảm bảo bản fix/thay đổi mới không làm hỏng chức năng đang chạy tốt.
+ - Retesting chạy trên các test case đã Fail, Regression chạy trên các test case đã Pass.
+ - Retesting được ưu tiên làm trước, Regression rất phù hợp để automation.
+
+19. Các cấp độ kiểm thử (Test Levels) gồm những gì?
+ - Unit Test: kiểm tra từng hàm, từng thành phần nhỏ, thường do Dev thực hiện.
+ - Integration Test: kiểm tra sự kết hợp giữa các module hoặc với hệ thống bên ngoài (API, DB, bên thứ ba).
+ - System Test: kiểm tra toàn bộ hệ thống end-to-end theo requirement, thường do QA thực hiện.
+ - Acceptance Test (UAT): khách hàng/PO xác nhận hệ thống đáp ứng nhu cầu nghiệp vụ trước khi go-live.
+
+20. Phân biệt Black-box, White-box và Grey-box testing?
+ - Black-box: test dựa trên requirement, không cần biết code bên trong, chỉ quan tâm input và output.
+ - White-box: test dựa trên cấu trúc code (câu lệnh, nhánh điều kiện), thường do Dev thực hiện.
+ - Grey-box: biết một phần bên trong như DB, API, kiến trúc để thiết kế test tốt hơn. Ví dụ: QA query DB để kiểm tra dữ liệu sau khi thao tác trên UI.
+
+21. Phân biệt Functional và Non-functional testing? Cho ví dụ.
+ - Functional: kiểm tra hệ thống làm gì, có đúng requirement không. Ví dụ: đăng nhập thành công với tài khoản hợp lệ.
+ - Non-functional: kiểm tra hệ thống hoạt động tốt đến đâu: performance, security, usability, compatibility. Ví dụ: trang đăng nhập phản hồi dưới 2 giây khi có 1000 người dùng đồng thời.
+
+22. Phân biệt Error, Defect (Bug) và Failure?
+ - Error (Mistake): sai lầm của con người, ví dụ Dev hiểu sai requirement.
+ - Defect (Bug): lỗi nằm trong sản phẩm (code, tài liệu) do error gây ra.
+ - Failure: khi defect được thực thi làm hệ thống chạy sai so với mong đợi, người dùng nhìn thấy được.
+ - Error → Defect → Failure. Không phải defect nào cũng gây ra failure (ví dụ defect nằm trong đoạn code không bao giờ được chạy tới).
+
+23. 7 nguyên tắc kiểm thử (theo ISTQB) là gì?
+ - Kiểm thử chỉ ra sự hiện diện của lỗi, không chứng minh được phần mềm không còn lỗi.
+ - Không thể kiểm thử toàn bộ (exhaustive testing) → cần ưu tiên dựa trên rủi ro.
+ - Kiểm thử càng sớm càng tiết kiệm chi phí.
+ - Lỗi thường tập trung theo cụm (defect clustering): phần lớn bug nằm ở một số ít module.
+ - Nghịch lý thuốc trừ sâu (pesticide paradox): chạy mãi một bộ test cũ sẽ không tìm thêm được bug mới → cần cập nhật test case thường xuyên.
+ - Kiểm thử phụ thuộc vào ngữ cảnh: test app ngân hàng khác test website tin tức.
+ - Ảo tưởng không có lỗi (absence-of-errors fallacy): hệ thống không có bug nhưng không đáp ứng nhu cầu người dùng thì vẫn thất bại.
+
+24. Test Plan gồm những nội dung gì?
+ - Mục tiêu và phạm vi kiểm thử (In scope / Out of scope).
+ - Chiến lược kiểm thử: loại test, cấp độ test, phần nào manual, phần nào automation.
+ - Môi trường, công cụ, test data.
+ - Nguồn lực, phân công và lịch trình.
+ - Entry Criteria và Exit Criteria.
+ - Rủi ro và phương án giảm thiểu.
+ - Các sản phẩm bàn giao: test case, bug report, test report.
+
+25. Entry Criteria và Exit Criteria là gì?
+ - Entry Criteria: điều kiện để bắt đầu test. Ví dụ: requirement đã được chốt, build đã deploy và pass smoke test, môi trường và test data đã sẵn sàng.
+ - Exit Criteria: điều kiện để kết thúc test. Ví dụ: đã chạy hết test case theo kế hoạch, tỉ lệ pass đạt mục tiêu, không còn bug Critical/High, các bug còn lại được PO chấp nhận.
+ - Giúp cả team có tiêu chí rõ ràng, tránh test khi build chưa sẵn sàng hoặc release khi chưa đủ chất lượng.
+
+26. Phân biệt Test Scenario, Test Case và Test Suite?
+ - Test Scenario: tình huống cần kiểm thử ở mức tổng quát. Ví dụ: "Kiểm tra chức năng đăng nhập".
+ - Test Case: chi tiết cụ thể gồm steps, data, expected result. Ví dụ: "Đăng nhập với email đúng, mật khẩu sai → hiển thị thông báo lỗi".
+ - Test Suite: tập hợp các test case được nhóm theo mục đích (Smoke suite, Regression suite, theo module).
+ - Một test scenario thường được tách thành nhiều test case.
+
+27. Shift-left testing là gì? QA có thể tham gia từ giai đoạn nào?
+ - Là đưa hoạt động kiểm thử vào càng sớm càng tốt trong quá trình phát triển, không đợi có build mới bắt đầu test.
+ - QA tham gia ngay từ khi review requirement/design: đặt câu hỏi, phát hiện điểm mâu thuẫn, thiếu sót (static testing).
+ - Cùng PO/BA viết Acceptance Criteria, viết test case song song với lúc Dev code.
+ - Lợi ích: bug phát hiện càng sớm thì chi phí sửa càng thấp.
+
+28. Vai trò của QA trong team Scrum/Agile?
+ - Sprint Planning/Refinement: làm rõ requirement, Acceptance Criteria, ước lượng effort test, chỉ ra rủi ro.
+ - Trong sprint: viết test case, test ngay khi có build, log bug, retest, regression, viết automation.
+ - Daily meeting: cập nhật tiến độ và các blocker (chưa có build, môi trường lỗi...).
+ - Sprint Review: xác nhận story đạt Definition of Done.
+ - Retrospective: đề xuất cải tiến quy trình.
+ - Chất lượng là trách nhiệm của cả team, không chỉ riêng QA.
+
+29. Phân biệt Alpha Testing, Beta Testing và UAT?
+ - Alpha Testing: kiểm thử nội bộ bởi đội ngũ trong công ty trước khi đưa cho người dùng bên ngoài.
+ - Beta Testing: phát hành cho một nhóm người dùng thật bên ngoài dùng thử để thu thập feedback.
+ - UAT (User Acceptance Testing): khách hàng/người dùng cuối xác nhận hệ thống đáp ứng yêu cầu nghiệp vụ trước khi chấp nhận go-live.
+
+30. Làm sao xác định bug thuộc Frontend hay Backend?
+ - Mở DevTools → tab Network, xem request/response của API liên quan.
+ - Request gửi lên sai dữ liệu (thiếu field, sai format) → lỗi Frontend.
+ - Request đúng nhưng response trả về sai dữ liệu hoặc lỗi 5xx → lỗi Backend.
+ - Response đúng nhưng màn hình hiển thị sai → lỗi Frontend.
+ - Xem thêm tab Console để kiểm tra lỗi JavaScript, có thể gọi lại API bằng Postman để khẳng định.
+ - Ghi rõ thông tin này trong bug report để assign đúng người, tiết kiệm thời gian cho cả team.
+
+31. Các HTTP status code thường gặp? Phân biệt 401 và 403.
+ - 2xx (thành công): 200 OK, 201 Created, 204 No Content.
+ - 3xx (chuyển hướng): 301 Moved Permanently, 302 Found, 304 Not Modified.
+ - 4xx (lỗi phía client): 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 422 Unprocessable Entity, 429 Too Many Requests.
+ - 5xx (lỗi phía server): 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable, 504 Gateway Timeout.
+ - 401: chưa xác thực (chưa đăng nhập, token sai hoặc hết hạn).
+ - 403: đã xác thực nhưng không có quyền truy cập tài nguyên đó.
+
+32. Phân biệt các HTTP method GET, POST, PUT, PATCH, DELETE?
+ - GET: lấy dữ liệu.
+ - POST: tạo mới dữ liệu.
+ - PUT: cập nhật toàn bộ đối tượng (thay thế).
+ - PATCH: cập nhật một phần đối tượng.
+ - DELETE: xóa dữ liệu.
+ - GET, PUT, DELETE là idempotent (gọi nhiều lần kết quả như nhau), POST thì không → QA nên test trường hợp submit nhiều lần xem có tạo dữ liệu trùng không.
+
+33. Phân biệt Cookie, Session, Local Storage và Cache? Ứng dụng khi test?
+ - Cookie: dữ liệu nhỏ lưu ở trình duyệt, tự động gửi kèm mỗi request (ví dụ session id, remember me).
+ - Session: lưu ở phía server để quản lý phiên đăng nhập, thường liên kết qua session id trong cookie.
+ - Local Storage/Session Storage: lưu dữ liệu ở trình duyệt, không tự gửi kèm request; Session Storage bị xóa khi đóng tab.
+ - Cache: lưu tạm tài nguyên (ảnh, CSS, JS) để tải trang nhanh hơn.
+ - Khi test: kiểm tra logout có xóa session/token không, session timeout, xóa cache khi verify build mới để tránh thấy giao diện cũ, dữ liệu nhạy cảm không lưu dạng plain text trên trình duyệt.
+
+34. Tester dùng SQL để làm gì? Một số câu SQL hay được hỏi?
+ - Kiểm tra dữ liệu có được lưu đúng sau khi thao tác trên UI/API.
+ - Chuẩn bị và dọn dẹp test data, tìm dữ liệu phù hợp để test, điều tra nguyên nhân bug.
+ - Phân biệt INNER JOIN và LEFT JOIN: INNER JOIN chỉ lấy bản ghi khớp ở cả 2 bảng, LEFT JOIN lấy toàn bộ bảng bên trái, bảng bên phải không khớp thì trả về NULL.
+ - Tìm email bị trùng:
+   SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1;
+ - Tìm mức lương cao thứ 2:
+   SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees);
+ - Luôn cẩn thận với UPDATE/DELETE (phải có WHERE), không tự ý chỉnh sửa dữ liệu trên production.
+
+35. Test mobile app khác gì so với test web?
+ - Đa dạng thiết bị, hệ điều hành, phiên bản OS và kích thước màn hình.
+ - Gián đoạn (interrupt): cuộc gọi đến, tin nhắn, thông báo, chuyển sang app khác rồi quay lại.
+ - Mạng: chuyển đổi Wifi/4G, mạng yếu, mất mạng, chế độ máy bay.
+ - Quyền truy cập (permission): camera, vị trí, thông báo - khi cho phép và khi từ chối.
+ - Cài đặt, cập nhật, gỡ app; dữ liệu có còn sau khi cập nhật không.
+ - Xoay màn hình, các thao tác vuốt/chạm giữ/zoom, bàn phím ảo che ô nhập liệu.
+ - Hiệu năng: pin, bộ nhớ, app chạy nền; push notification, deep link.
+
+36. Bạn sẽ test chức năng đăng nhập như thế nào?
+ - Đăng nhập thành công với tài khoản hợp lệ.
+ - Sai email/mật khẩu, bỏ trống field; thông báo lỗi không tiết lộ cụ thể là sai email hay sai mật khẩu.
+ - Phân biệt hoa thường, khoảng trắng đầu/cuối.
+ - Mật khẩu được che, có nút ẩn/hiện.
+ - Khóa tài khoản hoặc hiện captcha sau N lần sai liên tiếp; tài khoản bị khóa/chưa kích hoạt.
+ - Remember me, session timeout, đăng nhập đồng thời trên nhiều thiết bị.
+ - Logout rồi bấm Back không vào lại được trang cần đăng nhập; truy cập trực tiếp URL nội bộ khi chưa đăng nhập → chuyển về trang login.
+ - Bảo mật: dùng HTTPS, mật khẩu không xuất hiện trên URL/log/response, thử SQL Injection.
+ - Quên mật khẩu, đăng nhập bằng Google/Facebook nếu có.
+
+37. Phân biệt Load Testing, Stress Testing, Spike Testing và Endurance Testing?
+ - Load Testing: kiểm tra hệ thống với mức tải dự kiến xem có đáp ứng yêu cầu về thời gian phản hồi không.
+ - Stress Testing: tăng tải vượt giới hạn để tìm điểm gãy và xem hệ thống phục hồi thế nào.
+ - Spike Testing: tải tăng đột ngột trong thời gian ngắn (flash sale, mở bán vé).
+ - Endurance (Soak) Testing: duy trì tải trong thời gian dài để phát hiện memory leak, hiệu năng giảm dần.
+
+38. QA có thể kiểm tra bảo mật cơ bản những gì?
+ - Phân quyền: user thường có truy cập được chức năng của admin không; đổi ID trên URL/API để xem/sửa dữ liệu của user khác (IDOR).
+ - Nhập liệu: thử SQL Injection, XSS (ví dụ nhập <script>alert(1)</script>) vào các ô input.
+ - Session/token: token hết hạn, sau khi logout token cũ còn dùng được không.
+ - Dữ liệu nhạy cảm (mật khẩu, token) không bị lộ trên URL, log, response hay local storage.
+ - Giới hạn số lần đăng nhập sai, rate limit chống brute force.
+ - Gọi API trực tiếp để thử bỏ qua validation phía Frontend.
+ - Upload file: giới hạn định dạng, dung lượng, chặn file độc hại.
+ - Các kiểm thử chuyên sâu (pentest) nên phối hợp với team security.
+
+39. Bạn ước lượng effort test (estimate) như thế nào?
+ - Chia nhỏ công việc: đọc requirement, viết test case, chuẩn bị data/môi trường, thực thi, retest, regression, báo cáo.
+ - Dựa vào độ phức tạp của feature, số lượng test case và kinh nghiệm từ các feature tương tự.
+ - Có thể dùng Three-point estimation: (Lạc quan + 4 x Khả dĩ nhất + Bi quan) / 6, hoặc Planning Poker trong Scrum.
+ - Luôn có buffer cho rủi ro: build trễ, nhiều bug, retest nhiều vòng, môi trường lỗi.
+ - Nói rõ các giả định khi đưa ra estimate.
+
+40. Những chỉ số (metrics) nào QA thường dùng để theo dõi chất lượng?
+ - Tiến độ thực thi: số test case đã chạy, Pass/Fail/Blocked, tỉ lệ pass.
+ - Requirement coverage: % requirement đã có test case và đã được test.
+ - Defect density: số bug trên một module/chức năng → biết module nào rủi ro cao.
+ - Defect leakage: số bug lọt ra UAT/production → càng thấp càng tốt.
+ - Tỉ lệ bug reopen, phân bố bug theo severity, thời gian fix trung bình.
+ - Metrics dùng để cải tiến quy trình, không nên dùng để đánh giá năng lực cá nhân một cách máy móc.
+
+41. Bug xảy ra trên Production nhưng không tái hiện được trên Staging, bạn xử lý thế nào?
+ - So sánh khác biệt giữa 2 môi trường: version build, cấu hình, feature flag.
+ - Dữ liệu: production có dữ liệu thật, khối lượng lớn, dữ liệu cũ hoặc đặc biệt mà staging không có.
+ - Tích hợp bên thứ ba: payment, SMS, email trên staging thường là sandbox/mock.
+ - Hạ tầng: tải thực tế, cache/CDN, nhiều server phía sau load balancer.
+ - Thu thập log, monitoring và thông tin của người dùng gặp lỗi (thiết bị, trình duyệt, thời điểm) để tái hiện.
+ - Sau khi xử lý, đề xuất làm staging giống production hơn và bổ sung test case.
