@@ -1,0 +1,93 @@
+1. Test case tốt cần có những gì?
+ - ID, tiêu đề rõ ràng, mô tả đúng mục đích kiểm thử.
+ - Precondition và test data cụ thể.
+ - Các bước thực hiện rõ ràng, người khác đọc vào có thể làm lại được.
+ - Expected result cụ thể, đo được, không mơ hồ.
+ - Liên kết với requirement/Acceptance Criteria để truy vết.
+ - Có độ ưu tiên (Priority) để biết nên chạy trước hay sau.
+
+2. Phân biệt Severity và Priority? Cho ví dụ.
+ - Severity: mức độ ảnh hưởng của bug đến hệ thống (góc nhìn kỹ thuật).
+ - Priority: mức độ cần fix gấp đến đâu (góc nhìn business).
+ - Severity cao - Priority thấp: crash ở một chức năng rất ít người dùng, sắp bị loại bỏ.
+ - Severity thấp - Priority cao: sai chính tả tên công ty / logo trên trang chủ.
+
+3. Một bug report tốt cần có những gì?
+ - Tiêu đề ngắn gọn, nêu rõ vấn đề và vị trí xảy ra.
+ - Môi trường (browser, OS, device, build version).
+ - Steps to reproduce rõ ràng, có test data.
+ - Expected result và Actual result.
+ - Evidence: screenshot, video, log, request/response.
+ - Severity/Priority hợp lý.
+ - Mục tiêu: Dev đọc xong có thể tái hiện ngay mà không cần hỏi lại.
+
+4. Bạn áp dụng những kỹ thuật thiết kế test case nào?
+ - Equivalence Partitioning: chia dữ liệu thành các nhóm tương đương để giảm số lượng test case.
+ - Boundary Value Analysis: kiểm tra tại biên (min-1, min, max, max+1) vì lỗi thường xảy ra ở biên.
+ - Decision Table: dùng khi có nhiều điều kiện kết hợp ảnh hưởng đến kết quả.
+ - State Transition: dùng cho chức năng có trạng thái (đơn hàng, tài khoản bị khoá...).
+ - Error Guessing: dựa vào kinh nghiệm để đoán các chỗ dễ lỗi.
+
+5. Phân biệt Smoke Test, Sanity Test và Regression Test?
+ - Smoke Test: kiểm tra nhanh các chức năng chính của build mới xem có đủ ổn định để test tiếp không.
+ - Sanity Test: kiểm tra nhanh một phần cụ thể sau khi fix bug hoặc thay đổi nhỏ.
+ - Regression Test: kiểm tra lại các chức năng cũ để chắc chắn thay đổi mới không làm hỏng chúng.
+
+6. Bug bạn log bị Dev báo "Cannot Reproduce". Bạn sẽ làm gì?
+ - Tự tái hiện lại bug, kiểm tra lại môi trường, data, build version.
+ - Bổ sung thêm evidence (video, log, network request) và các bước chi tiết hơn.
+ - Ngồi cùng Dev để reproduce trực tiếp nếu cần.
+ - Nếu vẫn không tái hiện được thì ghi chú lại, theo dõi thêm, không cố ép Dev nhận.
+
+7. Exploratory Testing là gì? Khi nào nên dùng?
+ - Là kiểm thử vừa học hệ thống, vừa thiết kế và thực thi test cùng lúc, không theo kịch bản cố định.
+ - Dùng khi requirement chưa rõ, thời gian ngắn, hoặc muốn tìm những bug mà test case viết sẵn bỏ sót.
+ - Nên giới hạn thời gian (time-box) và có mục tiêu (charter) rõ ràng để tránh test lan man.
+
+8. Khi test một form đăng ký, bạn sẽ kiểm tra những gì?
+ - Validation từng field: bắt buộc, định dạng (email, số điện thoại), độ dài min/max.
+ - Ký tự đặc biệt, khoảng trắng đầu/cuối, Unicode, emoji.
+ - Trùng dữ liệu (email/username đã tồn tại).
+ - Bảo mật: mật khẩu có được che, có bị lộ trên URL/log không, SQL Injection/XSS cơ bản.
+ - Hành vi khi submit nhiều lần liên tục, mất mạng giữa chừng.
+ - UI/UX: thông báo lỗi rõ ràng, focus đúng field, hiển thị trên nhiều kích thước màn hình.
+
+9. Bạn test API như thế nào khi chưa có giao diện?
+ - Đọc API documentation (Swagger/Postman) để hiểu request/response.
+ - Kiểm tra status code, response body, schema, header.
+ - Test các case positive, negative, thiếu field, sai kiểu dữ liệu, giá trị biên.
+ - Kiểm tra authentication/authorization: không token, token hết hạn, truy cập dữ liệu của user khác.
+ - Kiểm tra dữ liệu có thực sự được lưu đúng trong DB không.
+
+10. Phân biệt Verification và Validation?
+ - Verification: "Chúng ta có làm đúng cách không?" - review tài liệu, design, code, không cần chạy sản phẩm.
+ - Validation: "Chúng ta có làm ra đúng sản phẩm người dùng cần không?" - chạy sản phẩm để kiểm thử.
+
+11. Bug đã được Dev fix, bạn sẽ verify như thế nào?
+ - Retest đúng các bước trong bug report trên build có bản fix.
+ - Test thêm các case liên quan xung quanh vùng fix (biến thể data, luồng tương tự).
+ - Chạy regression cho các chức năng có thể bị ảnh hưởng.
+ - Chỉ Close bug khi chắc chắn đã fix, nếu chưa thì Reopen kèm evidence mới.
+
+12. Khi bắt đầu tham gia một dự án mới, bạn làm gì đầu tiên?
+ - Đọc tài liệu có sẵn: requirement, Figma, API docs, test case cũ.
+ - Dùng thử sản phẩm như một end-user để hiểu luồng nghiệp vụ chính.
+ - Hỏi PO/BA/Dev về những phần quan trọng, phức tạp và hay có lỗi.
+ - Tìm hiểu quy trình làm việc: quản lý bug, môi trường test, quy trình release.
+
+13. Làm sao bạn đảm bảo không bỏ sót test case?
+ - Map từng test case với requirement/Acceptance Criteria (Traceability Matrix).
+ - Áp dụng các kỹ thuật thiết kế test case thay vì viết theo cảm tính.
+ - Cho team review test case (peer review, PO/BA review).
+ - Bổ sung test case từ các bug đã tìm được trên production hoặc các sprint trước.
+
+14. Bug nào bạn đánh giá là nghiêm trọng nhất bạn từng tìm được?
+ - Tập trung vào cách bạn phát hiện, phân tích tác động và phối hợp với team để xử lý.
+ - Nên kể theo mô hình STAR: Tình huống - Nhiệm vụ - Hành động - Kết quả.
+ - Nhấn mạnh bài học rút ra và cách phòng tránh lỗi tương tự về sau.
+
+15. Bug lọt ra Production, bạn sẽ làm gì?
+ - Không đổ lỗi, ưu tiên phối hợp để đánh giá mức độ ảnh hưởng và hỗ trợ fix nhanh.
+ - Tái hiện bug, cung cấp thông tin đầy đủ cho Dev.
+ - Sau khi xử lý xong thì phân tích root cause: vì sao test không bắt được (thiếu case, thiếu data, khác môi trường...).
+ - Bổ sung test case vào bộ regression để tránh lặp lại.

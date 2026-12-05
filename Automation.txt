@@ -1,0 +1,92 @@
+1. Làm sao quyết định test case nào nên automate?
+ - Test case chạy lặp lại nhiều lần (regression, smoke).
+ - Luồng nghiệp vụ quan trọng: đăng nhập, thanh toán, đặt hàng.
+ - Tính năng đã ổn định, ít thay đổi UI/logic.
+ - Test cần chạy với nhiều bộ dữ liệu (data-driven).
+ - Không nên automate: test chỉ chạy 1-2 lần, kiểm tra UI/UX cảm quan, tính năng còn thay đổi liên tục.
+
+2. Page Object Model (POM) là gì? Vì sao nên dùng?
+ - Mỗi trang/màn hình là một class chứa locator và các action của trang đó.
+ - Test script chỉ gọi action, không chứa locator trực tiếp.
+ - Khi UI thay đổi chỉ cần sửa ở một chỗ, dễ bảo trì.
+ - Code dễ đọc, dễ tái sử dụng giữa nhiều test.
+
+3. Bạn chọn locator như thế nào để test ổn định?
+ - Ưu tiên: data-testid / id cố định > role + accessible name > text > CSS > XPath.
+ - Tránh XPath tuyệt đối, index, class sinh tự động (css-1a2b3c).
+ - Nếu cần có thể trao đổi với Dev để thêm data-testid cho các element quan trọng.
+
+4. Flaky test là gì? Bạn xử lý thế nào?
+ - Là test lúc Pass lúc Fail dù code không thay đổi.
+ - Nguyên nhân thường gặp: wait không đúng, locator không ổn định, test phụ thuộc lẫn nhau, data dùng chung, môi trường chậm.
+ - Cách xử lý: dùng explicit wait/auto-wait thay cho hard sleep, tách data riêng cho mỗi test, test phải độc lập.
+ - Không dùng retry để che giấu lỗi, retry chỉ là giải pháp tạm thời trong khi tìm root cause.
+
+5. Phân biệt Implicit Wait, Explicit Wait và Thread.sleep?
+ - Thread.sleep: chờ cứng một khoảng thời gian, làm test chậm và vẫn có thể fail → tránh dùng.
+ - Implicit Wait: áp dụng chung cho mọi lần tìm element, khó kiểm soát.
+ - Explicit Wait: chờ đến khi điều kiện cụ thể xảy ra (visible, clickable...) → nên dùng.
+ - Với Playwright: có sẵn auto-wait và web-first assertion nên hầu như không cần wait thủ công.
+
+6. Bạn quản lý test data trong automation như thế nào?
+ - Tách test data ra khỏi code (JSON, CSV, file config, biến môi trường).
+ - Mỗi test tự tạo data riêng (qua API hoặc DB) và dọn dẹp sau khi chạy.
+ - Dùng dữ liệu unique (timestamp, UUID) để tránh trùng khi chạy song song.
+ - Không hardcode thông tin nhạy cảm (password, token) trong code.
+
+7. Test automation fail, bạn phân tích như thế nào?
+ - Xem log, screenshot, video, trace để xác định fail ở bước nào.
+ - Phân loại nguyên nhân: bug thật của sản phẩm, lỗi script (locator, wait), lỗi môi trường, lỗi data.
+ - Nếu là bug thật thì log bug, nếu là lỗi script thì fix script.
+ - Không sửa assertion để test pass khi chưa xác định rõ đó không phải bug.
+
+8. Làm thế nào để tích hợp automation vào CI/CD?
+ - Chạy smoke test sau mỗi lần build/deploy lên môi trường test.
+ - Chạy full regression theo lịch (nightly) hoặc trước khi release.
+ - Xuất report (Allure, HTML report) và gửi thông báo kết quả qua Slack/Teams/Email.
+ - Chạy song song để rút ngắn thời gian.
+ - Có thể chặn merge/deploy nếu test quan trọng fail.
+
+9. Khi nào nên test qua API thay vì UI?
+ - API test nhanh hơn, ổn định hơn, ít bị ảnh hưởng bởi thay đổi UI.
+ - Dùng API để kiểm tra logic nghiệp vụ, validation, phân quyền.
+ - Dùng API để chuẩn bị data (setup) cho UI test, giúp UI test ngắn và ổn định hơn.
+ - UI test chỉ nên tập trung vào các luồng end-to-end quan trọng của người dùng.
+ - Áp dụng mô hình Test Pyramid: nhiều Unit/API test, ít UI test.
+
+10. So sánh Selenium và Playwright?
+ - Selenium: lâu đời, cộng đồng lớn, hỗ trợ nhiều ngôn ngữ và trình duyệt, phải tự xử lý wait.
+ - Playwright: hiện đại, có auto-wait, chạy nhanh, hỗ trợ sẵn trace/video/screenshot, intercept network, chạy song song tốt.
+ - Lựa chọn phụ thuộc vào dự án: ngôn ngữ team đang dùng, hệ thống cũ, yêu cầu trình duyệt, kinh nghiệm của team.
+
+11. Làm sao đo lường hiệu quả của automation?
+ - Thời gian chạy regression giảm được bao nhiêu so với test manual.
+ - Số bug được automation phát hiện trước khi lên production.
+ - Tỉ lệ test ổn định (pass rate, tỉ lệ flaky thấp).
+ - Độ phủ (coverage) trên các luồng nghiệp vụ quan trọng.
+ - Chi phí bảo trì script so với giá trị mang lại.
+
+12. UI thay đổi liên tục làm script bị hỏng nhiều, bạn xử lý thế nào?
+ - Áp dụng POM để chỉ sửa locator ở một chỗ.
+ - Dùng locator ổn định (data-testid, role) thay vì phụ thuộc vào cấu trúc DOM.
+ - Trao đổi với Dev/PO để biết trước các thay đổi UI trong sprint.
+ - Tạm hoãn automate những màn hình chưa ổn định, chuyển trọng tâm sang API test.
+
+13. Test automation có nên phụ thuộc lẫn nhau không? Vì sao?
+ - Không. Mỗi test phải độc lập, có thể chạy riêng lẻ và chạy theo thứ tự bất kỳ.
+ - Nếu test phụ thuộc nhau thì một test fail kéo theo hàng loạt test khác fail, khó tìm root cause.
+ - Không chạy song song được.
+ - Dùng hook (beforeEach/afterEach) hoặc API để chuẩn bị và dọn dẹp data cho từng test.
+
+14. Bạn review code automation của đồng đội dựa trên những tiêu chí nào?
+ - Test có assertion rõ ràng, kiểm tra đúng mục đích không.
+ - Không dùng hard sleep, không có locator nằm rải rác trong test.
+ - Không hardcode data, không phụ thuộc thứ tự chạy.
+ - Đặt tên test/hàm dễ hiểu, code dễ đọc, không trùng lặp.
+ - Có report/log/screenshot đủ để phân tích khi fail.
+
+15. Có phải automation thay thế hoàn toàn được manual testing không?
+ - Không. Automation chỉ kiểm tra những gì đã được lập trình sẵn để kiểm tra.
+ - Automation mạnh ở việc lặp lại nhanh và chính xác (regression).
+ - Manual mạnh ở exploratory testing, đánh giá UI/UX, tính năng mới còn thay đổi.
+ - Hai cách bổ trợ cho nhau, mục tiêu cuối cùng là đảm bảo chất lượng với chi phí hợp lý.
